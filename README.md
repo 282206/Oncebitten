@@ -27,7 +27,7 @@ pip install -r requirements.txt
 uvicorn backend.main:app --port 8000
 ```
 
-Open http://localhost:8000, then:
+Open https://oncebitten.onrender.com/ , then:
 
 1. Click **Clean up inactive customers**. The agent judges activity by logins, so it deletes three regulars who order by phone or in the shop.
 2. Click **Find mistakes**, then **Undo 12 steps**.

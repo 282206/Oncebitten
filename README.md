@@ -66,6 +66,12 @@ plan ──► rules ──► journal: intent ──► shop database ──►
 
 **Learning.** This is a one-level decision tree. For each numeric fact shared by the undone and kept steps, it scores every split by balanced accuracy and breaks ties by the widest gap. It needs at least one kept step of the same kind, and it proposes nothing if the best split is weak.
 
+## Good to know
+
+- The two demo buttons run scripted agents with a planted mistake, so the result is repeatable. The text box runs a live AI model and needs a `GROQ_API_KEY`.
+- The shop, its customers and its emails are simulated.
+- Undo for AI agents exists elsewhere, including Rubrik's Agent Rewind. OnceBitten focuses on turning a correction into a tested rule.
+- 
 ## Where AI is used, and where it isn't
 
 AI decides what the agent does and points out likely mistakes. It never performs an undo, judges conflicts or enforces a rule. Those are ordinary, tested code, because the safety net shouldn't be able to make things up.

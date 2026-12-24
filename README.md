@@ -2,7 +2,7 @@
 
 **Undo what an AI agent got wrong, then turn the mistake into a rule it can't break.**
 
-Built by Gitika Gangwar for SLAY HACKS 2026.
+
 
 ![A mistaken run with its dependent steps selected](docs/screenshots/2-dependencies.png)
 
@@ -36,9 +36,7 @@ Open http://localhost:8000, then:
 
 To see a conflict, run **Discount the green teas**, change Himalayan green's price yourself, then click **Find mistakes**.
 
-### Turning on the live agent
 
-The two buttons run scripted agents with a planted mistake, so the demo is the same every time. To give an AI model your own tasks, set `GROQ_API_KEY` before starting (see `.env.example`). The same key turns on the AI reviewer behind **Find mistakes**. Without it, a small built-in check is used.
 
 ## How it works
 
@@ -81,18 +79,3 @@ python -m pytest -q
 
 The tests cover dependency chains, conflicts with people's edits, redo, crashes at two points, tampering, rule learning, the model loop (with a simulated model) and separation between visitors.
 
-## Limits
-
-- The shop, its customers and its emails are simulated. Connecting a real service means writing its tools in the same plan format.
-- Steps you don't undo count as correct when learning, so review a run before trusting its rule.
-- Rules use one fact and a handful of examples. Treat the past performance shown as a sanity check, not a guarantee.
-- The hash chain reveals edits to past entries. It can't stop someone with full access from rebuilding the whole chain or cutting off its end.
-- Each visitor's shop is temporary and disappears when the server restarts or after 12 idle hours.
-
-## Related work
-
-Undoing agent actions isn't a new idea. [Rubrik Agent Rewind](https://www.rubrik.com/insights/ai-issues-take-control-with-rubrik-agent-rewind) offers it to enterprises, and IBM Research has written about [undo-and-retry for cloud agents](https://researcher.draco.res.ibm.com/blog/undo-agent-for-cloud). OnceBitten focuses on what happens next: turning a correction into a tested rule.
-
-## Credits
-
-Typeface: Schibsted Grotesk, SIL Open Font License (`frontend/fonts/OFL.txt`).

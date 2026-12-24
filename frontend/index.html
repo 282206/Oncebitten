@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnceBitten: undo for AI agents that learns from it</title>
+<meta name="description" content="Undo what an AI agent got wrong, and turn the mistake into a rule it can't break.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2314342b'/><path d='M8 12h11a6 6 0 0 1 0 12h-6M13 6l-6 6 6 6' fill='none' stroke='%23f3f8f0' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OnceBitten</h1>
+  <p>An AI agent works in this tea shop. Take back what it gets wrong, and teach it not to do it again.</p>
+  <div class="tools">
+    <button id="verify" class="plain">Check journal integrity</button>
+    <button id="reset" class="plain">Start over</button>
+  </div>
+</header>
+
+<section id="task" aria-label="Give the agent a task">
+  <div class="replays">
+    <button data-replay="cleanup" class="job"><b>Clean up inactive customers</b><span>Scripted run with a planted mistake</span></button>
+    <button data-replay="discount" class="job"><b>Discount the green teas</b><span>Scripted run with a planted mistake</span></button>
+  </div>
+  <form id="live">
+    <label for="goal">Or give the live AI agent your own task</label>
+    <div><input id="goal" maxlength="500" autocomplete="off" placeholder="Raise black tea prices by 5%"><button>Run task</button></div>
+    <p id="livenote"></p>
+  </form>
+</section>
+
+<main>
+  <section id="journal" aria-label="Journal">
+    <h2>Journal</h2>
+    <div id="lesson" aria-live="polite"></div>
+    <div id="rules"></div>
+    <div id="entries"></div>
+  </section>
+  <section id="shop" aria-label="The shop's records">
+    <h2>The shop's records</h2>
+    <p class="hint">Click a dotted value to change it, as a teammate would.</p>
+    <div id="tables"></div>
+  </section>
+</main>
+
+<div id="bar" hidden role="region" aria-label="Undo selection"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
